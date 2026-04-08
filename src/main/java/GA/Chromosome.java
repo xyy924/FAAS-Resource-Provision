@@ -63,26 +63,45 @@ public class Chromosome {
             this.GenerateMemConfig(vertices);
     }
 
+//    public void GenerateMemConfig(WVertex[] vertices) {
+//        this.memConfig = new TreeMap<>();
+//        Random rand = new Random();
+//        double randNum = rand.nextDouble();
+//        if (randNum <= 0.5) {
+//            if(OPTType.equals("BCPO")){
+//                TreeMap<WVertex, MemoryCpuKey> memConfiguration = perfOptcpu.getMinimumCostConfiguration();
+//                for(Map.Entry<WVertex,MemoryCpuKey> item : memConfiguration.entrySet())
+//                    memConfig.put(item.getKey(), item.getValue());
+//            }else if(OPTType.equals("PCCO")){
+//                TreeMap<WVertex,MemoryCpuKey> memConfiguration = perfOptcpu.getBestPerformanceConfiguration();
+//                for(Map.Entry<WVertex,MemoryCpuKey> item : memConfiguration.entrySet())
+//                    memConfig.put(item.getKey(), item.getValue());
+//            }
+//        }else {
+//            for (int i = 0; i < vertices.length; i++){
+//                int mem  = 256 + ThreadLocalRandom.current().nextInt(0,(4096-256)/64+1) * 64 ;
+//                ArrayList<Float> vcpuOptions = calculateVcpuOptions(mem, 0.05F);
+//                float cpu = vcpuOptions.get(ThreadLocalRandom.current().nextInt(0, vcpuOptions.size()));
+//                memConfig.put(vertices[i],new MemoryCpuKey(mem,cpu));
+//            }
+//        }
+//    }
+
     public void GenerateMemConfig(WVertex[] vertices) {
         this.memConfig = new TreeMap<>();
-        Random rand = new Random();
-        double randNum = rand.nextDouble();
-        if (randNum <= 0.5) {
-            if(OPTType.equals("BCPO")){
-                TreeMap<WVertex, MemoryCpuKey> memConfiguration = perfOptcpu.getMinimumCostConfiguration();
-                for(Map.Entry<WVertex,MemoryCpuKey> item : memConfiguration.entrySet())
-                    memConfig.put(item.getKey(), item.getValue());
-            }else if(OPTType.equals("PCCO")){
-                TreeMap<WVertex,MemoryCpuKey> memConfiguration = perfOptcpu.getBestPerformanceConfiguration();
-                for(Map.Entry<WVertex,MemoryCpuKey> item : memConfiguration.entrySet())
-                    memConfig.put(item.getKey(), item.getValue());
-            }
-        }else {
-            for (int i = 0; i < vertices.length; i++){
-                int mem  = 256 + ThreadLocalRandom.current().nextInt(0,(4096-256)/64+1) * 64 ;
-                ArrayList<Float> vcpuOptions = calculateVcpuOptions(mem, 0.05F);
-                float cpu = vcpuOptions.get(ThreadLocalRandom.current().nextInt(0, vcpuOptions.size()));
-                memConfig.put(vertices[i],new MemoryCpuKey(mem,cpu));
+        for (int i = 0; i < vertices.length; i++) {
+//            double randNum = Math.random();
+//            if (randNum <= 0.5 && "BCPO".equals(OPTType)) {
+//                memConfig.put(vertices[i], perfOptcpu.getMinimumCostConfiguration().get(vertices[i]));
+//            } else if (randNum <= 0.5 && "PCCO".equals(OPTType)) {
+//                memConfig.put(vertices[i], perfOptcpu.getBestPerformanceConfiguration().get(vertices[i]));
+//            } else {
+            int mem = 256 + ThreadLocalRandom.current().nextInt(61) * 64;
+            ArrayList<Float> vcpuOptions = calculateVcpuOptions(mem, 0.05F);
+            if (!vcpuOptions.isEmpty()) {
+                float cpu = vcpuOptions.get(ThreadLocalRandom.current().nextInt(vcpuOptions.size()));
+                memConfig.put(vertices[i], new MemoryCpuKey(mem, cpu));
+//                }
             }
         }
     }
@@ -179,29 +198,30 @@ public class Chromosome {
         int num = 0;
         double eta = GA_sal_opt.getETA_M_();;
         for (; num < 10; num++) {
-            if ((GA.Chromosome.OPTType.equals("PCCO") && this.rt < constraint) || (GA.Chromosome.OPTType.equals("BCPO") && this.cost >= constraint)){
-                if(type.equals("Disk I/O") && currentIndex<10){
-                    u = new Random().nextDouble();
-                    eta = GA_sal_opt.getETA_M_()+20;
-                }
-                else if(!type.equals("Disk I/O") && currentIndex<17) {
-                    u = new Random().nextDouble();
-                    eta = GA_sal_opt.getETA_M_()+20;
-                }
-                else u = new Random().nextDouble() * 0.5;
-            }
-            else if ((GA.Chromosome.OPTType.equals("PCCO") && this.rt >= constraint) || (GA.Chromosome.OPTType.equals("BCPO") && this.cost < constraint))
-            {
-                if(type.equals("Disk I/O") && currentIndex<10){
-                    u = new Random().nextDouble() * 0.5 + 0.5;
-                    eta = GA_sal_opt.getETA_M_() + 20;
-                }
-                else if(!type.equals("Disk I/O") && currentIndex<17) {
-                    u = new Random().nextDouble() * 0.5 + 0.5;
-                    eta = GA_sal_opt.getETA_M_() + 20;;
-                }
-                else u = new Random().nextDouble();
-            }
+//            if ((GA.Chromosome.OPTType.equals("PCCO") && this.rt < constraint) || (GA.Chromosome.OPTType.equals("BCPO") && this.cost >= constraint)){
+//                if(type.equals("Disk I/O") && currentIndex<10){
+//                    u = new Random().nextDouble();
+//                    eta = GA_sal_opt.getETA_M_()+20;
+//                }
+//                else if(!type.equals("Disk I/O") && currentIndex<17) {
+//                    u = new Random().nextDouble();
+//                    eta = GA_sal_opt.getETA_M_()+20;
+//                }
+//                else u = new Random().nextDouble() * 0.5;
+//            }
+//            else if ((GA.Chromosome.OPTType.equals("PCCO") && this.rt >= constraint) || (GA.Chromosome.OPTType.equals("BCPO") && this.cost < constraint))
+//            {
+//                if(type.equals("Disk I/O") && currentIndex<10){
+//                    u = new Random().nextDouble() * 0.5 + 0.5;
+//                    eta = GA_sal_opt.getETA_M_() + 20;
+//                }
+//                else if(!type.equals("Disk I/O") && currentIndex<17) {
+//                    u = new Random().nextDouble() * 0.5 + 0.5;
+//                    eta = GA_sal_opt.getETA_M_() + 20;;
+//                }
+//                else u = new Random().nextDouble();
+//            }
+            u = new Random().nextDouble();
 
             double mut_pow = 1.0 / (eta + 1.0);
             if (u <= 0.5) {
@@ -240,6 +260,17 @@ public class Chromosome {
         return new float[]{mem,newcpu};
     }
 
+//    public void isExcellent(GA.Chromosome child, double constraint) {
+//        child.TranslateDNA();
+//        child.GetFitness(constraint);
+//        if (this.fitness < child.fitness) {
+//            this.memConfig = child.memConfig;
+//            this.rt = child.rt;
+//            this.cost = child.cost;
+//            this.fitness = child.fitness;
+//        }
+//    }
+
     public void isExcellent(GA.Chromosome child, double constraint) {
         child.TranslateDNA();
         child.GetFitness(constraint);
@@ -248,6 +279,25 @@ public class Chromosome {
             this.rt = child.rt;
             this.cost = child.cost;
             this.fitness = child.fitness;
+        }
+
+        if(this.fitness == child.fitness){
+            if(child.getOPTType().equals("BCPO")){
+                if(child.getCost() < this.cost){
+                    this.memConfig = child.memConfig;
+                    this.rt = child.rt;
+                    this.cost = child.cost;
+                    this.fitness = child.fitness;
+                }
+            }
+            else if(child.getOPTType().equals("PCCO")){
+                if(child.getRt() < this.rt){
+                    this.memConfig = child.memConfig;
+                    this.rt = child.rt;
+                    this.cost = child.cost;
+                    this.fitness = child.fitness;
+                }
+            }
         }
     }
 
